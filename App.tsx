@@ -1,45 +1,30 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import React from 'react'
+import { View, Text } from 'react-native'
+import Greeting from './src/components/Greeting.js'
+import { StyleSheet } from 'react-native'
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
+    <>
+      <View style={styles.mainContainer}>
+        <Greeting username='Sanjay' email='sanjay@gmail.com' PhoneNo='0123456789' />
+        <Greeting username='Krishna' email='k@gmail.com' PhoneNo='5678954321' />
+        <Greeting username='Rama' email='r@gmail.com' PhoneNo='7834560123' />
+      </View>
+    </>
+  )
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
+export default App
+
 
 const styles = StyleSheet.create({
-  container: {
+  mainContainer: {
+    display: 'flex',
     flex: 1,
+    backgroundColor: 'black'
   },
-});
-
-export default App;
+  
+})
